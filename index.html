@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#589462">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>宠医有道·云境 Pet TCM AI — Intelligent Diagnosis Platform</title>
+  <meta name="description" content="融合大语言模型与中医知识图谱的宠物中医AI诊疗平台，以中医智慧，护万物生灵">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#589462',
+            'primary-dark': '#3d6b44',
+            'primary-light': '#7ab585',
+            cream: '#f8f5eb',
+            'cream-dark': '#f0ece0',
+            ink: '#333333',
+            'ink-light': '#666666',
+            gold: '#c9a96e',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased transition-colors duration-300" data-lang="zh">
+
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-primary/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#hero" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-serif font-bold text-sm">宠</div>
+          <span class="font-serif font-semibold text-ink text-lg" data-i18n="brand">宠医有道·云境</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#overview" class="hover:text-primary transition-colors" data-i18n="nav_overview">项目概述</a>
+          <a href="#market" class="hover:text-primary transition-colors" data-i18n="nav_market">市场机遇</a>
+          <a href="#product" class="hover:text-primary transition-colors" data-i18n="nav_product">产品功能</a>
+          <a href="#tech" class="hover:text-primary transition-colors" data-i18n="nav_tech">技术架构</a>
+          <a href="#business" class="hover:text-primary transition-colors" data-i18n="nav_business">商业模式</a>
+          <a href="#team" class="hover:text-primary transition-colors" data-i18n="nav_team">团队</a>
+          <a href="#creator" class="hover:text-primary transition-colors" data-i18n="nav_creator">创作者</a>
+          <a href="#app-demo" class="hover:text-primary transition-colors" data-i18n="nav_appdemo">软件展示</a>
+          <a href="#demo" class="px-3 py-1.5 bg-primary text-white rounded-full text-xs hover:bg-primary-dark transition-colors" data-i18n="nav_demo">体验演示</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="langToggle" class="text-xs px-2 py-1 border border-primary/30 rounded hover:bg-primary/10 transition-colors" title="切换语言">中/EN</button>
+          <button id="themeToggle" class="w-8 h-8 rounded-full bg-cream-dark flex items-center justify-center hover:bg-primary/10 transition-colors" title="切换主题">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden p-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- 移动端菜单 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-primary/10 px-4 py-4 space-y-3">
+      <a href="#overview" class="block py-2 hover:text-primary" data-i18n="nav_overview">项目概述</a>
+      <a href="#market" class="block py-2 hover:text-primary" data-i18n="nav_market">市场机遇</a>
+      <a href="#product" class="block py-2 hover:text-primary" data-i18n="nav_product">产品功能</a>
+      <a href="#tech" class="block py-2 hover:text-primary" data-i18n="nav_tech">技术架构</a>
+      <a href="#business" class="block py-2 hover:text-primary" data-i18n="nav_business">商业模式</a>
+      <a href="#team" class="block py-2 hover:text-primary" data-i18n="nav_team">团队</a>
+      <a href="#creator" class="block py-2 hover:text-primary" data-i18n="nav_creator">创作者</a>
+      <a href="#app-demo" class="block py-2 hover:text-primary" data-i18n="nav_appdemo">软件展示</a>
+      <a href="#demo" class="block py-2 text-primary font-medium" data-i18n="nav_demo">体验演示</a>
+    </div>
+  </nav>
+
+  <!-- 1. Hero首屏 -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-cream to-gold/5"></div>
+    <div class="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8 animate-fadeInUp">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm">
+            <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+            <span data-i18n="hero_badge">入围亚洲人工智能大赛重庆赛区</span>
+          </div>
+          
+          <div>
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-ink leading-tight mb-4">
+              <span data-i18n="hero_title1">宠医有道</span><span class="text-primary">·</span><span data-i18n="hero_title2">云境</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-primary font-serif tracking-wider" data-i18n="hero_slogan">以中医智慧，护万物生灵</p>
+          </div>
+          
+          <p class="text-ink-light text-lg leading-relaxed max-w-xl" data-i18n="hero_desc">
+            融合大语言模型与中医知识图谱的宠物中医AI诊疗平台，数字化中医四诊，覆盖猫狗+200余种异宠，首创全生命周期中医健康管理。
+          </p>
+          
+          <div class="flex flex-wrap gap-4">
+            <a href="#demo" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all hover:shadow-lg hover:-translate-y-0.5 font-medium" data-i18n="hero_cta1">立即体验AI辨证</a>
+            <a href="#overview" class="px-8 py-3 border-2 border-primary text-primary rounded-lg hover:bg-primary/5 transition-all font-medium" data-i18n="hero_cta2">了解项目详情</a>
+          </div>
+          
+          <div class="flex gap-8 pt-4">
+            <div><span class="text-3xl font-bold text-primary">92.3%</span><p class="text-sm text-ink-light mt-1" data-i18n="hero_stat1">AI辨证准确率</p></div>
+            <div><span class="text-3xl font-bold text-primary">1万+</span><p class="text-sm text-ink-light mt-1" data-i18n="hero_stat2">中医知识条目</p></div>
+            <div><span class="text-3xl font-bold text-primary">200+</span><p class="text-sm text-ink-light mt-1" data-i18n="hero_stat3">异宠种类覆盖</p></div>
+          </div>
+        </div>
+        
+        <div class="relative animate-fadeInUp" style="animation-delay: 0.2s">
+          <div class="relative w-full aspect-square max-w-lg mx-auto">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-gold/20 rounded-3xl transform rotate-3"></div>
+            <div class="absolute inset-0 bg-cream rounded-3xl shadow-2xl overflow-hidden border border-primary/10">
+              <!-- 样机轮播 -->
+              <div id="mockupCarousel" class="relative w-full h-full">
+                <div class="mockup-slide active absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/5 to-cream p-8">
+                  <div class="text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 bg-primary/10 rounded-2xl flex items-center justify-center">
+                      <svg class="w-16 h-16 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                    </div>
+                    <p class="text-ink font-serif text-lg">AI智能辨证</p>
+                    <p class="text-ink-light text-sm mt-2">模拟小程序界面</p>
+                  </div>
+                </div>
+                <div class="mockup-slide absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gold/5 to-cream p-8 opacity-0 transition-opacity">
+                  <div class="text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 bg-gold/10 rounded-2xl flex items-center justify-center">
+                      <svg class="w-16 h-16 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <p class="text-ink font-serif text-lg">智能监测硬件</p>
+                    <p class="text-ink-light text-sm mt-2">穿戴设备原型</p>
+                  </div>
+                </div>
+              </div>
+              <!-- 轮播指示器 -->
+              <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+                <button class="carousel-dot w-2 h-2 rounded-full bg-primary" data-index="0"></button>
+                <button class="carousel-dot w-2 h-2 rounded-full bg-primary/30" data-index="1"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 项目概述 -->
+  <section id="overview" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_overview_sub">Project Overview</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_overview_title">项目概述</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg hover:-translate-y-1 transition-all scroll-reveal">
+          <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-3" data-i18n="overview_card1_title">AI+中医创新融合</h3>
+          <p class="text-ink-light leading-relaxed" data-i18n="overview_card1_desc">以大语言模型为引擎，以中医知识图谱为基石，首次将传统中医"望闻问切"四诊法全面数字化，为宠物提供精准的中医体质辨识与个性化调理方案。</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg hover:-translate-y-1 transition-all scroll-reveal" style="transition-delay: 0.1s">
+          <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-3" data-i18n="overview_card2_title">异宠赛道先发优势</h3>
+          <p class="text-ink-light leading-relaxed" data-i18n="overview_card2_desc">业内首个覆盖爬行类、鸟类、两栖类等200余种异宠的中医健康管理平台，填补市场空白，构建独家数据壁垒。</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg hover:-translate-y-1 transition-all scroll-reveal" style="transition-delay: 0.2s">
+          <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-3" data-i18n="overview_card3_title">"天人一体"文化内核</h3>
+          <p class="text-ink-light leading-relaxed" data-i18n="overview_card3_desc">秉承中医"天人合一"哲学，不仅关注疾病治疗，更强调体质调理与预防保健，推动宠物全生命周期健康管理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 行业痛点与市场机遇 -->
+  <section id="market" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_market_sub">Market Opportunity</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_market_title">行业痛点与市场机遇</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <!-- 三大痛点 -->
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        <div class="bg-cream rounded-2xl p-8 border-l-4 border-red-400 scroll-reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 bg-red-100 text-red-500 rounded-lg flex items-center justify-center font-bold">01</span>
+            <h3 class="font-serif text-lg font-bold" data-i18n="pain1_title">中医资源稀缺</h3>
+          </div>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="pain1_desc">全国3万+宠物医院，具备中医诊疗能力的不足5%，优质中医宠物医生极度稀缺。</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-8 border-l-4 border-orange-400 scroll-reveal" style="transition-delay: 0.1s">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 bg-orange-100 text-orange-500 rounded-lg flex items-center justify-center font-bold">02</span>
+            <h3 class="font-serif text-lg font-bold" data-i18n="pain2_title">用药安全堪忧</h3>
+          </div>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="pain2_desc">过度依赖西药与抗生素，长期副作用显著，70%宠物主人担心药物副作用。</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-8 border-l-4 border-yellow-400 scroll-reveal" style="transition-delay: 0.2s">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center font-bold">03</span>
+            <h3 class="font-serif text-lg font-bold" data-i18n="pain3_title">数据严重断层</h3>
+          </div>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="pain3_desc">90%的宠物健康数据未被有效数字化，临床数据碎片化严重。</p>
+        </div>
+      </div>
+      
+      <!-- 市场数据表格 -->
+      <div class="bg-cream rounded-2xl overflow-hidden shadow-sm scroll-reveal">
+        <div class="px-8 py-6 border-b border-primary/10">
+          <h3 class="font-serif text-xl font-bold" data-i18n="market_data_title">中国宠物医疗市场数据</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-primary/5 text-ink">
+              <tr>
+                <th class="px-6 py-4 text-left font-medium" data-i18n="th_metric">指标</th>
+                <th class="px-6 py-4 text-right font-medium" data-i18n="th_value">数值</th>
+                <th class="px-6 py-4 text-left font-medium hidden md:table-cell" data-i18n="th_note">说明</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-primary/5">
+              <tr class="hover:bg-primary/5 transition-colors">
+                <td class="px-6 py-4" data-i18n="td_pet_market">中国宠物行业总规模</td>
+                <td class="px-6 py-4 text-right font-bold text-primary text-lg"><span class="counter" data-target="3000">0</span>亿</td>
+                <td class="px-6 py-4 text-ink-light hidden md:table-cell" data-i18n="td_pet_market_note">2025年预估，年增速15.8%</td>
+              </tr>
+              <tr class="hover:bg-primary/5 transition-colors">
+                <td class="px-6 py-4" data-i18n="td_medical">宠物医疗细分市场</td>
+                <td class="px-6 py-4 text-right font-bold text-primary text-lg"><span class="counter" data-target="800">0</span>亿</td>
+                <td class="px-6 py-4 text-ink-light hidden md:table-cell" data-i18n="td_medical_note">占整体宠物市场约27%</td>
+              </tr>
+              <tr class="hover:bg-primary/5 transition-colors">
+                <td class="px-6 py-4" data-i18n="td_tcm">宠物中医蓝海市场</td>
+                <td class="px-6 py-4 text-right font-bold text-primary text-lg"><span class="counter" data-target="120">0</span>亿</td>
+                <td class="px-6 py-4 text-ink-light hidden md:table-cell" data-i18n="td_tcm_note">当前渗透率不足2%</td>
+              </tr>
+              <tr class="hover:bg-primary/5 transition-colors">
+                <td class="px-6 py-4" data-i18n="td_cagr">年复合增长率</td>
+                <td class="px-6 py-4 text-right font-bold text-primary text-lg"><span class="counter" data-target="15.8">0</span>%</td>
+                <td class="px-6 py-4 text-ink-light hidden md:table-cell" data-i18n="td_cagr_note">远超全球平均8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 核心产品功能 -->
+  <section id="product" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_product_sub">Core Features</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_product_title">核心产品功能</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg transition-all scroll-reveal group">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+              <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <button class="simulate-btn px-3 py-1 text-xs bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-colors" data-feature="diagnosis" data-i18n="btn_simulate">模拟演示</button>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="feature1_title">AI智能辨证</h3>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="feature1_desc">基于大语言模型，模拟中医"望闻问切"四诊流程，智能分析宠物症状，输出体质辨识报告。</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg transition-all scroll-reveal group" style="transition-delay: 0.1s">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+              <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <button class="simulate-btn px-3 py-1 text-xs bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-colors" data-feature="prescription" data-i18n="btn_simulate">模拟演示</button>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="feature2_title">个性化方剂推荐</h3>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="feature2_desc">自研5000+经典方剂库，根据体质辨识结果智能推荐个性化中药调理方案。</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg transition-all scroll-reveal group" style="transition-delay: 0.2s">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+              <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            </div>
+            <button class="simulate-btn px-3 py-1 text-xs bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-colors" data-feature="knowledge" data-i18n="btn_simulate">模拟演示</button>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="feature3_title">异宠专属知识图谱</h3>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="feature3_desc">1万+标准化宠物中医知识条目，覆盖犬猫、禽类、两栖爬行类、小型哺乳异宠、中小型畜牧动物等全品类，业内少有的多门类异宠中兽医综合数据库。</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg transition-all scroll-reveal group" style="transition-delay: 0.3s">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+              <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <button class="simulate-btn px-3 py-1 text-xs bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-colors" data-feature="health" data-i18n="btn_simulate">模拟演示</button>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="feature4_title">全周期健康管理</h3>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="feature4_desc">从日常保健到疾病调理，提供宠物全生命周期中医健康档案与跟踪服务。</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg transition-all scroll-reveal group" style="transition-delay: 0.4s">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+              <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <button class="simulate-btn px-3 py-1 text-xs bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-colors" data-feature="acupuncture" data-i18n="btn_simulate">模拟演示</button>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="feature5_title">中医针灸理疗方案</h3>
+          <p class="text-ink-light text-sm leading-relaxed" data-i18n="feature5_desc">收录猫狗及异宠通用中兽医穴位图谱，智能匹配针灸、艾灸、推拿、刮痧外治理疗方案，搭配操作禁忌与居家简易按摩教程。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 技术架构 -->
+  <section id="tech" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_tech_sub">Technology Architecture</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_tech_title">四层技术架构</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-4 gap-4 scroll-reveal">
+        <div class="bg-gradient-to-b from-primary/10 to-cream rounded-2xl p-6 border border-primary/10 relative">
+          <div class="absolute -top-3 left-6 px-3 py-1 bg-primary text-white text-xs rounded-full" data-i18n="layer_app">应用层</div>
+          <h4 class="font-serif font-bold mt-4 mb-3" data-i18n="layer_app_title">用户交互端</h4>
+          <ul class="text-sm text-ink-light space-y-2">
+            <li>· 微信小程序</li>
+            <li>· Web管理后台</li>
+            <li>· 智能监测硬件</li>
+          </ul>
+        </div>
+        <div class="bg-gradient-to-b from-primary/15 to-cream rounded-2xl p-6 border border-primary/10 relative">
+          <div class="absolute -top-3 left-6 px-3 py-1 bg-primary text-white text-xs rounded-full" data-i18n="layer_ai">AI引擎层</div>
+          <h4 class="font-serif font-bold mt-4 mb-3 text-primary" data-i18n="layer_ai_title">核心智能引擎</h4>
+          <ul class="text-sm text-ink-light space-y-2">
+            <li>· <strong class="text-primary">自研中医LLM</strong></li>
+            <li>· 辨证推理算法</li>
+            <li>· 方剂匹配引擎</li>
+          </ul>
+        </div>
+        <div class="bg-gradient-to-b from-primary/10 to-cream rounded-2xl p-6 border border-primary/10 relative">
+          <div class="absolute -top-3 left-6 px-3 py-1 bg-primary text-white text-xs rounded-full" data-i18n="layer_data">数据层</div>
+          <h4 class="font-serif font-bold mt-4 mb-3" data-i18n="layer_data_title">知识资产库</h4>
+          <ul class="text-sm text-ink-light space-y-2">
+            <li>· <strong class="text-primary">1万+知识库</strong></li>
+            <li>· 自动检索整合中兽医古籍、临床文献</li>
+            <li>· 多物种跨品类辨证查询</li>
+          </ul>
+        </div>
+        <div class="bg-gradient-to-b from-primary/5 to-cream rounded-2xl p-6 border border-primary/10 relative">
+          <div class="absolute -top-3 left-6 px-3 py-1 bg-primary text-white text-xs rounded-full" data-i18n="layer_infra">基础设施层</div>
+          <h4 class="font-serif font-bold mt-4 mb-3" data-i18n="layer_infra_title">云原生底座</h4>
+          <ul class="text-sm text-ink-light space-y-2">
+            <li>· 云服务器集群</li>
+            <li>· 数据安全加密</li>
+            <li>· 弹性伸缩架构</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- 核心技术壁垒 -->
+      <div class="mt-12 bg-cream rounded-2xl p-8 scroll-reveal">
+        <h3 class="font-serif text-xl font-bold mb-6 text-center" data-i18n="tech_barrier_title">核心技术壁垒</h3>
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+          <div>
+            <div class="text-3xl font-bold text-primary mb-1">92.3%</div>
+            <p class="text-sm text-ink-light" data-i18n="barrier1">AI辨证准确率</p>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-primary mb-1">&lt;2s</div>
+            <p class="text-sm text-ink-light" data-i18n="barrier2">平均响应时间</p>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-primary mb-1">自主</div>
+            <p class="text-sm text-ink-light" data-i18n="barrier3">全栈自研可控</p>
+          </div>
+        </div>
+        <p class="text-sm text-ink-light mt-6 max-w-2xl mx-auto" data-i18n="tech_barrier_desc">平台后台自动检索整合公开中兽医古籍、现代宠物中医临床论文、畜禽诊疗大数据、异宠养护医学资料，持续扩充知识库，支持多物种跨品类辨证查询。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 商业模式 -->
+  <section id="business" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_biz_sub">Business Model</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_biz_title">商业模式与财务数据</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border-t-4 border-primary scroll-reveal text-center">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="biz_b_title">B端SaaS订阅</h3>
+          <p class="text-ink-light text-sm mb-4" data-i18n="biz_b_desc">面向宠物医院提供AI辅助诊疗平台</p>
+          <div class="text-2xl font-bold text-primary">2999<span class="text-sm text-ink-light font-normal">元/月起</span></div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border-t-4 border-gold scroll-reveal text-center" style="transition-delay: 0.1s">
+          <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="biz_c_title">C端增值服务</h3>
+          <p class="text-ink-light text-sm mb-4" data-i18n="biz_c_desc">面向宠物主人提供个性化健康咨询</p>
+          <div class="text-2xl font-bold text-gold">99<span class="text-sm text-ink-light font-normal">元/次起</span></div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm border-t-4 border-primary-light scroll-reveal text-center" style="transition-delay: 0.2s">
+          <div class="w-16 h-16 bg-primary-light/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="biz_data_title">行业数据服务</h3>
+          <p class="text-ink-light text-sm mb-4" data-i18n="biz_data_desc">为宠物药品企业提供数据分析</p>
+          <div class="text-2xl font-bold text-primary-light" data-i18n="biz_data_price">按需定制</div>
+        </div>
+      </div>
+      
+      <!-- 财务指标 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm scroll-reveal">
+        <div class="px-8 py-6 border-b border-primary/5">
+          <h3 class="font-serif text-xl font-bold" data-i18n="finance_title">核心财务指标</h3>
+        </div>
+        <div class="grid md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-primary/5">
+          <div class="p-6 text-center">
+            <div class="text-3xl font-bold text-primary mb-1">78%</div>
+            <p class="text-sm text-ink-light" data-i18n="fi_margin">毛利率</p>
+          </div>
+          <div class="p-6 text-center">
+            <div class="text-3xl font-bold text-primary mb-1">4.2x</div>
+            <p class="text-sm text-ink-light" data-i18n="fi_ltv">LTV/CAC</p>
+          </div>
+          <div class="p-6 text-center">
+            <div class="text-3xl font-bold text-primary mb-1">85%+</div>
+            <p class="text-sm text-ink-light" data-i18n="fi_renew">年续费率</p>
+          </div>
+          <div class="p-6 text-center">
+            <div class="text-3xl font-bold text-primary mb-1">12%</div>
+            <p class="text-sm text-ink-light" data-i18n="fi_convert">付费转化率</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 核心竞争优势 -->
+  <section id="advantage" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_adv_sub">Competitive Edge</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_adv_title">核心竞争优势</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <div class="bg-cream rounded-2xl p-8 scroll-reveal text-center">
+          <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="adv1_title">自主中医知识图谱</h3>
+          <p class="text-ink-light text-sm" data-i18n="adv1_desc">1万+中医知识条目，5000+经典方剂，非公开专业数据资产。</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-8 scroll-reveal text-center" style="transition-delay: 0.1s">
+          <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="adv2_title">自研AI大模型</h3>
+          <p class="text-ink-light text-sm" data-i18n="adv2_desc">基于开源架构领域微调，辨证准确率92.3%，全栈自主研发可控。</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-8 scroll-reveal text-center" style="transition-delay: 0.2s">
+          <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-2" data-i18n="adv3_title">全品类异宠数据库</h3>
+          <p class="text-ink-light text-sm" data-i18n="adv3_desc">200+异宠种类覆盖，业内独家，形成强大数据壁垒。</p>
+        </div>
+      </div>
+      
+      <!-- 对比表 -->
+      <div class="bg-cream rounded-2xl overflow-hidden scroll-reveal">
+        <div class="px-8 py-6 border-b border-primary/10">
+          <h3 class="font-serif text-xl font-bold" data-i18n="compare_title">差异化对比</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-primary/5">
+              <tr>
+                <th class="px-6 py-4 text-left font-medium" data-i18n="th_dimension">对比维度</th>
+                <th class="px-6 py-4 text-center font-medium text-primary" data-i18n="th_us">宠医有道·云境</th>
+                <th class="px-6 py-4 text-center font-medium text-ink-light" data-i18n="th_hospital">传统宠物医院</th>
+                <th class="px-6 py-4 text-center font-medium text-ink-light" data-i18n="th_ai">普通宠物AI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-primary/5">
+              <tr class="hover:bg-white/50 transition-colors">
+                <td class="px-6 py-4 font-medium" data-i18n="td_tcm_capability">中医诊疗能力</td>
+                <td class="px-6 py-4 text-center text-primary font-medium" data-i18n="td_us_tcm">完整辨证体系</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_hospital_tcm">不足5%具备</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_ai_tcm">无</td>
+              </tr>
+              <tr class="hover:bg-white/50 transition-colors">
+                <td class="px-6 py-4 font-medium" data-i18n="td_exotic">异宠覆盖</td>
+                <td class="px-6 py-4 text-center text-primary font-medium">200+种类</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_hospital_exotic">极少覆盖</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_ai_exotic">仅猫狗</td>
+              </tr>
+              <tr class="hover:bg-white/50 transition-colors">
+                <td class="px-6 py-4 font-medium" data-i18n="td_cost">诊疗成本</td>
+                <td class="px-6 py-4 text-center text-primary font-medium" data-i18n="td_us_cost">降低50%</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_hospital_cost">较高</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_ai_cost">低</td>
+              </tr>
+              <tr class="hover:bg-white/50 transition-colors">
+                <td class="px-6 py-4 font-medium" data-i18n="td_data">数据资产</td>
+                <td class="px-6 py-4 text-center text-primary font-medium" data-i18n="td_us_data">1万+知识库</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_hospital_data">碎片化</td>
+                <td class="px-6 py-4 text-center text-ink-light" data-i18n="td_ai_data">通用数据</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 项目发展历程 -->
+  <section id="timeline" class="py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_timeline_sub">Milestones</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_timeline_title">项目发展历程</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="relative">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-primary/20"></div>
+        
+        <div class="space-y-12">
+          <div class="relative flex flex-col md:flex-row items-start md:items-center scroll-reveal">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-primary/5">
+                <h3 class="font-serif text-lg font-bold text-primary">2024 Q1</h3>
+                <p class="text-ink-light text-sm mt-1" data-i18n="milestone1">项目启动，完成市场调研与团队组建，确定技术路线。</p>
+              </div>
+            </div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-primary rounded-full border-4 border-cream transform -translate-x-1/2 mt-6 md:mt-0"></div>
+            <div class="md:w-1/2 md:pl-12 pl-12 md:pl-0 mt-2 md:mt-0"></div>
+          </div>
+          
+          <div class="relative flex flex-col md:flex-row items-start md:items-center scroll-reveal">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-1 md:order-1"></div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-primary rounded-full border-4 border-cream transform -translate-x-1/2 mt-6 md:mt-0"></div>
+            <div class="md:w-1/2 md:pl-12 pl-12 md:pl-0 mt-2 md:mt-0 order-2 md:order-2">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-primary/5">
+                <h3 class="font-serif text-lg font-bold text-primary">2024 Q3</h3>
+                <p class="text-ink-light text-sm mt-1" data-i18n="milestone2">产品MVP完成，核心AI辨证功能上线，中医知识图谱构建1万+条目。</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative flex flex-col md:flex-row items-start md:items-center scroll-reveal">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-primary/5">
+                <h3 class="font-serif text-lg font-bold text-primary">2025 Q1</h3>
+                <p class="text-ink-light text-sm mt-1" data-i18n="milestone3">入围亚洲人工智能大赛重庆赛区，软件著作权申报中。</p>
+              </div>
+            </div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-gold rounded-full border-4 border-cream transform -translate-x-1/2 mt-6 md:mt-0 animate-pulse"></div>
+            <div class="md:w-1/2 md:pl-12 pl-12 md:pl-0 mt-2 md:mt-0"></div>
+          </div>
+          
+          <div class="relative flex flex-col md:flex-row items-start md:items-center scroll-reveal opacity-50">
+            <div class="md:w-1/2 md:pr-12 md:text-right order-1 md:order-1"></div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-primary/30 rounded-full border-4 border-cream transform -translate-x-1/2 mt-6 md:mt-0"></div>
+            <div class="md:w-1/2 md:pl-12 pl-12 md:pl-0 mt-2 md:mt-0 order-2 md:order-2">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-primary/5 border-dashed">
+                <h3 class="font-serif text-lg font-bold text-primary/60">2025 Q3</h3>
+                <p class="text-ink-light text-sm mt-1" data-i18n="milestone4">计划产品公测上线，拓展B端合作医院网络。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 团队介绍 -->
+  <section id="team" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_team_sub">Our Team</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_team_title">团队介绍</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-5 gap-4 mb-12">
+        <div class="bg-cream rounded-xl p-6 text-center scroll-reveal">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h4 class="font-medium text-sm" data-i18n="team_algo">算法</h4>
+          <p class="text-xs text-ink-light mt-1">2人</p>
+        </div>
+        <div class="bg-cream rounded-xl p-6 text-center scroll-reveal" style="transition-delay: 0.05s">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <h4 class="font-medium text-sm" data-i18n="team_dev">开发</h4>
+          <p class="text-xs text-ink-light mt-1">3人</p>
+        </div>
+        <div class="bg-cream rounded-xl p-6 text-center scroll-reveal" style="transition-delay: 0.1s">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h4 class="font-medium text-sm" data-i18n="team_medical">中医医学</h4>
+          <p class="text-xs text-ink-light mt-1">2人</p>
+        </div>
+        <div class="bg-cream rounded-xl p-6 text-center scroll-reveal" style="transition-delay: 0.15s">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h4 class="font-medium text-sm" data-i18n="team_product">产品运营</h4>
+          <p class="text-xs text-ink-light mt-1">3人</p>
+        </div>
+        <div class="bg-gradient-to-b from-gold/10 to-cream rounded-xl p-6 text-center scroll-reveal border border-gold/20" style="transition-delay: 0.2s">
+          <div class="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h4 class="font-medium text-sm text-gold" data-i18n="team_advisor">中医顾问</h4>
+          <p class="text-xs text-ink-light mt-1" data-i18n="team_advisor_desc">资深专家</p>
+        </div>
+      </div>
+      
+      <div class="bg-cream rounded-2xl p-8 text-center scroll-reveal">
+        <p class="text-ink-light leading-relaxed max-w-3xl mx-auto" data-i18n="team_summary">10人跨学科团队，覆盖算法、工程、中医医学、产品运营四大领域。团队秉持"传承创新、科技向善"理念，致力于将千年中医智慧以数字化方式服务于每一个生命。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 创作者黄麟专属板块 -->
+  <section id="creator" class="py-24 relative bg-gradient-to-b from-cream via-white to-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_creator_sub">Creator</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_creator_title">创作者：黄麟</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- 左侧：基本信息 -->
+        <div class="lg:col-span-1 space-y-6">
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal text-center">
+            <img src="assets/images/huanglin.jpg" alt="黄麟" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg border-2 border-primary/20">
+            <h3 class="font-serif text-2xl font-bold mb-1">黄麟</h3>
+            <p class="text-primary text-sm mb-2">重庆师范大学</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-primary/5 scroll-reveal">
+            <h4 class="font-serif font-bold mb-3" data-i18n="creator_statement">创作者寄语</h4>
+            <p class="text-ink-light text-sm leading-relaxed italic">"作为一名传媒专业的学生，我始终相信跨学科融合的力量。宠医有道·云境是我将影视传媒的叙事思维与AI科技创新结合的实践。我希望用科技传承中医文化，让更多人感受到传统文化的现代价值。"</p>
+          </div>
+        </div>
+        
+        <!-- 右侧：详细履历 -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- 专业技能 -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+            <h3 class="font-serif text-xl font-bold mb-6 flex items-center gap-2">
+              <span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
+              <span data-i18n="creator_skill_title">专业技能</span>
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-cream rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 text-primary" data-i18n="skill_photo">摄影执行</h4>
+                <p class="text-xs text-ink-light">50+场商业拍摄，10套灯光方案，20+原创分镜脚本。擅长人像、产品、活动、风光拍摄。</p>
+              </div>
+              <div class="bg-cream rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 text-primary" data-i18n="skill_post">后期制作</h4>
+                <p class="text-xs text-ink-light">80+商业成片剪辑，熟练PR、剪映、调色工具；30+海报平面设计，稳定高效出片。</p>
+              </div>
+              <div class="bg-cream rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 text-primary" data-i18n="skill_ops">内容运营</h4>
+                <p class="text-xs text-ink-light">20+公众号原创文案（累计阅读10万+），5场线下活动全流程策划统筹。</p>
+              </div>
+              <div class="bg-cream rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 text-primary" data-i18n="skill_tech">科创创新</h4>
+                <p class="text-xs text-ink-light">独立开发宠医有道·云境，入围亚洲人工智能大赛；参与中科院黑洞科普视频项目全流程影视制作。</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 实习经历 -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+            <h3 class="font-serif text-xl font-bold mb-6 flex items-center gap-2">
+              <span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span>
+              <span data-i18n="creator_intern_title">三段企业实习经历</span>
+            </h3>
+            <div class="space-y-4">
+              <div class="flex gap-4">
+                <div class="w-2 bg-primary/20 rounded-full"></div>
+                <div>
+                  <h4 class="font-medium text-sm">澄川映月科技</h4>
+                  <p class="text-xs text-primary mb-1">摄影师、后期剪辑</p>
+                  <p class="text-xs text-ink-light">拍摄、灯光、脚本、文案、活动统筹全流程独立完成。</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-2 bg-primary/20 rounded-full"></div>
+                <div>
+                  <h4 class="font-medium text-sm">重庆嘛嘛公寓</h4>
+                  <p class="text-xs text-primary mb-1">摄影宣传岗</p>
+                  <p class="text-xs text-ink-light">品牌短视频、宣传物料全周期制作。</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-2 bg-primary/20 rounded-full"></div>
+                <div>
+                  <h4 class="font-medium text-sm">渝椒盐老火锅店</h4>
+                  <p class="text-xs text-primary mb-1">商业摄影、短视频剪辑</p>
+                  <p class="text-xs text-ink-light">商业摄影、短视频剪辑、平面宣传物料设计。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 科创项目 -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+            <h3 class="font-serif text-xl font-bold mb-6 flex items-center gap-2">
+              <span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></span>
+              <span data-i18n="creator_project_title">两大科创项目</span>
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-gradient-to-br from-primary/5 to-cream rounded-xl p-4 border border-primary/10">
+                <h4 class="font-medium text-sm text-primary mb-2">宠医有道·云境</h4>
+                <p class="text-xs text-ink-light">独立开发项目，融合AI与中医知识图谱的宠物诊疗平台。入围亚洲人工智能大赛重庆赛区。</p>
+              </div>
+              <div class="bg-gradient-to-br from-primary/5 to-cream rounded-xl p-4 border border-primary/10">
+                <h4 class="font-medium text-sm text-primary mb-2">中科院黑洞科普视频</h4>
+                <p class="text-xs text-ink-light">跟随导师参与高校+中科院联合科普项目，负责全流程影视制作。</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 摄影作品展示 -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+            <h3 class="font-serif text-xl font-bold mb-6 flex items-center gap-2">
+              <span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
+              <span data-i18n="creator_gallery_title">摄影作品展示</span>
+            </h3>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="aspect-square bg-cream rounded-xl flex items-center justify-center text-ink-light text-xs">人像摄影</div>
+              <div class="aspect-square bg-cream rounded-xl flex items-center justify-center text-ink-light text-xs">风光摄影</div>
+              <div class="aspect-square bg-cream rounded-xl flex items-center justify-center text-ink-light text-xs">人文纪实</div>
+            </div>
+          </div>
+          
+          <!-- 个人综合评价 -->
+          <div class="bg-gradient-to-r from-primary/5 to-gold/5 rounded-2xl p-8 border border-primary/10 scroll-reveal">
+            <h3 class="font-serif text-xl font-bold mb-4" data-i18n="creator_eval_title">个人综合评价</h3>
+            <p class="text-ink-light text-sm leading-relaxed">家国情怀浓厚，政治素养良好；具备跨文化交流潜力，临场应变能力强；一专多能，擅长传媒内容与AI科技跨学科融合，团队协作意识强，适配海外研学、国际交流展示场景。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. 发展规划 -->
+  <section id="plan" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_plan_sub">Roadmap</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_plan_title">发展规划</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-cream rounded-2xl p-8 scroll-reveal relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mt-8"></div>
+          <div class="relative">
+            <div class="text-primary text-sm font-medium mb-2" data-i18n="plan_short_label">短期 · 2025-2026</div>
+            <h3 class="font-serif text-xl font-bold mb-4" data-i18n="plan_short_title">产品落地</h3>
+            <ul class="space-y-3 text-sm text-ink-light">
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_short_1">完成产品公测与正式发布</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_short_2">拓展10+合作宠物医院</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_short_3">获得软件著作权与相关资质</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_short_4">建立首批种子用户群体</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="bg-cream rounded-2xl p-8 scroll-reveal relative overflow-hidden" style="transition-delay: 0.1s">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-gold/5 rounded-full -mr-8 -mt-8"></div>
+          <div class="relative">
+            <div class="text-gold text-sm font-medium mb-2" data-i18n="plan_mid_label">中期 · 2026-2028</div>
+            <h3 class="font-serif text-xl font-bold mb-4" data-i18n="plan_mid_title">规模拓展</h3>
+            <ul class="space-y-3 text-sm text-ink-light">
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-gold rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_mid_1">跨物种业务拓展（异宠数据库丰富）</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-gold rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_mid_2">B端SaaS覆盖100+宠物医院</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-gold rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_mid_3">实现月度盈亏平衡</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-gold rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_mid_4">启动天使轮融资</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="bg-cream rounded-2xl p-8 scroll-reveal relative overflow-hidden" style="transition-delay: 0.2s">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mt-8"></div>
+          <div class="relative">
+            <div class="text-primary text-sm font-medium mb-2" data-i18n="plan_long_label">远期 · 2028+</div>
+            <h3 class="font-serif text-xl font-bold mb-4" data-i18n="plan_long_title">中医全球化</h3>
+            <ul class="space-y-3 text-sm text-ink-light">
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_long_1">推动中医宠物诊疗标准制定</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_long_2">拓展海外市场（东南亚、日韩）</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_long_3">中医文化全球传播</span></li>
+              <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 shrink-0"></span><span data-i18n="plan_long_4">构建全球宠物中医健康生态</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. 软件使用展示 -->
+  <section id="app-demo" class="py-24 bg-gradient-to-b from-white to-cream relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_appdemo_sub">App Walkthrough</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_appdemo_title">软件使用展示</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+
+      <!-- 步骤流程 -->
+      <div class="max-w-4xl mx-auto space-y-12">
+        <!-- Step 1: 登录注册 -->
+        <div class="flex flex-col md:flex-row gap-8 items-center scroll-reveal">
+          <div class="md:w-2/5">
+            <div class="bg-cream rounded-2xl p-6 border border-primary/5 relative overflow-hidden">
+              <div class="absolute top-3 right-3 px-2 py-0.5 bg-primary text-white text-xs rounded-full font-medium">Step 1</div>
+              <div class="space-y-4 mt-4">
+                <div class="bg-white rounded-lg p-3 flex items-center gap-3 shadow-sm">
+                  <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-ink-light">欢迎回来</p>
+                    <p class="text-sm font-medium" data-i18n="app_step1_input1">手机号/邮箱</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-3 flex items-center gap-3 shadow-sm">
+                  <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-ink-light">安全验证</p>
+                    <p class="text-sm font-medium" data-i18n="app_step1_input2">密码 / 验证码</p>
+                  </div>
+                </div>
+                <div class="bg-primary text-white rounded-lg p-3 text-center text-sm font-medium cursor-pointer hover:bg-primary-dark transition-colors" data-i18n="app_step1_btn">登录 / 注册</div>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-3/5 space-y-3">
+            <h3 class="font-serif text-xl font-bold" data-i18n="app_step1_title">注册登录</h3>
+            <p class="text-ink-light text-sm leading-relaxed" data-i18n="app_step1_desc">支持手机号、邮箱快速注册，支持微信一键登录。新用户赠送3次免费AI辨证体验。</p>
+          </div>
+        </div>
+
+        <!-- 连接线 -->
+        <div class="hidden md:flex justify-center"><div class="w-0.5 h-8 bg-primary/20"></div></div>
+
+        <!-- Step 2: 创建宠物档案 -->
+        <div class="flex flex-col md:flex-row-reverse gap-8 items-center scroll-reveal">
+          <div class="md:w-2/5">
+            <div class="bg-cream rounded-2xl p-6 border border-primary/5 relative overflow-hidden">
+              <div class="absolute top-3 right-3 px-2 py-0.5 bg-primary text-white text-xs rounded-full font-medium">Step 2</div>
+              <div class="space-y-3 mt-4">
+                <div class="bg-white rounded-lg p-3 shadow-sm">
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                      <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+                    </div>
+                    <div>
+                      <p class="font-medium text-sm" data-i18n="app_step2_name">豆豆</p>
+                      <p class="text-xs text-ink-light" data-i18n="app_step2_breed">金毛寻回犬 · 3岁 · 公</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded-full" data-i18n="app_tag_weight">12.5kg</span>
+                    <span class="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded-full" data-i18n="app_tag_sterilized">已绝育</span>
+                    <span class="px-2 py-0.5 bg-gold/10 text-gold text-xs rounded-full" data-i18n="app_tag_vaccine">疫苗齐全</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-white rounded-lg p-2 text-center shadow-sm">
+                    <p class="text-xs text-ink-light" data-i18n="app_step2_history">就诊记录</p>
+                    <p class="font-bold text-primary">5</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2 text-center shadow-sm">
+                    <p class="text-xs text-ink-light" data-i18n="app_step2_tcm">中医辨证</p>
+                    <p class="font-bold text-primary">3</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2 text-center shadow-sm">
+                    <p class="text-xs text-ink-light" data-i18n="app_step2_health">健康评分</p>
+                    <p class="font-bold text-gold">92</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-3/5 space-y-3">
+            <h3 class="font-serif text-xl font-bold" data-i18n="app_step2_title">创建宠物档案</h3>
+            <p class="text-ink-light text-sm leading-relaxed" data-i18n="app_step2_desc">录入宠物基本信息：品种、年龄、体重、疫苗接种记录等，建立完整的电子健康档案，支持猫狗及200+异宠种类。</p>
+          </div>
+        </div>
+
+        <!-- 连接线 -->
+        <div class="hidden md:flex justify-center"><div class="w-0.5 h-8 bg-primary/20"></div></div>
+
+        <!-- Step 3: AI辨证 -->
+        <div class="flex flex-col md:flex-row gap-8 items-center scroll-reveal">
+          <div class="md:w-2/5">
+            <div class="bg-cream rounded-2xl p-6 border border-primary/5 relative overflow-hidden">
+              <div class="absolute top-3 right-3 px-2 py-0.5 bg-primary text-white text-xs rounded-full font-medium">Step 3</div>
+              <div class="space-y-3 mt-4">
+                <!-- 四诊模拟 -->
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-white rounded-lg p-2.5 text-center shadow-sm border-2 border-primary">
+                    <div class="text-primary font-serif text-sm font-bold mb-1" data-i18n="app_diag_wang">望</div>
+                    <p class="text-xs text-ink-light" data-i18n="app_diag_wang_desc">上传宠物照片</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2.5 text-center shadow-sm border border-primary/20">
+                    <div class="text-primary font-serif text-sm font-bold mb-1" data-i18n="app_diag_wen">闻</div>
+                    <p class="text-xs text-ink-light" data-i18n="app_diag_wen_desc">语音描述症状</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2.5 text-center shadow-sm border border-primary/20">
+                    <div class="text-primary font-serif text-sm font-bold mb-1" data-i18n="app_diag_wen2">问</div>
+                    <p class="text-xs text-ink-light" data-i18n="app_diag_wen2_desc">智能问诊问卷</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2.5 text-center shadow-sm border border-primary/20">
+                    <div class="text-primary font-serif text-sm font-bold mb-1" data-i18n="app_diag_qie">切</div>
+                    <p class="text-xs text-ink-light" data-i18n="app_diag_qie_desc">数据综合分析</p>
+                  </div>
+                </div>
+                <!-- 辨证结果 -->
+                <div class="bg-primary/5 rounded-lg p-3 border border-primary/10">
+                  <div class="flex items-center gap-2 mb-2">
+                    <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                    <p class="text-xs font-medium text-primary" data-i18n="app_diag_result_title">AI辨证结果</p>
+                  </div>
+                  <p class="text-sm font-bold" data-i18n="app_diag_result">脾气虚弱证</p>
+                  <p class="text-xs text-ink-light mt-1" data-i18n="app_diag_result_desc">匹配度 89.2% · 建议调理</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-3/5 space-y-3">
+            <h3 class="font-serif text-xl font-bold" data-i18n="app_step3_title">AI智能辨证</h3>
+            <p class="text-ink-light text-sm leading-relaxed" data-i18n="app_step3_desc">模拟中医"望闻问切"四诊流程：上传宠物照片（望）、语音描述症状（闻/问）、系统自动数据建模（切），AI引擎在2秒内输出体质辨识报告。</p>
+          </div>
+        </div>
+
+        <!-- 连接线 -->
+        <div class="hidden md:flex justify-center"><div class="w-0.5 h-8 bg-primary/20"></div></div>
+
+        <!-- Step 4: 获取方案 -->
+        <div class="flex flex-col md:flex-row-reverse gap-8 items-center scroll-reveal">
+          <div class="md:w-2/5">
+            <div class="bg-cream rounded-2xl p-6 border border-primary/5 relative overflow-hidden">
+              <div class="absolute top-3 right-3 px-2 py-0.5 bg-gold text-white text-xs rounded-full font-medium">Step 4</div>
+              <div class="space-y-3 mt-4">
+                <div class="bg-white rounded-lg p-3 shadow-sm">
+                  <p class="text-sm font-medium text-primary mb-2" data-i18n="app_rx_title">推荐方剂：四君子汤加减</p>
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs"><span class="text-ink-light">党参</span><span>15g</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-ink-light">白术</span><span>10g</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-ink-light">茯苓</span><span>10g</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-ink-light">甘草</span><span>6g</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-ink-light">黄芪</span><span>15g</span></div>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-3 shadow-sm">
+                  <p class="text-xs font-medium mb-2" data-i18n="app_rx_usage_title">用法用量</p>
+                  <p class="text-xs text-ink-light" data-i18n="app_rx_usage">水煎，早晚各一服，连服7日。忌生冷油腻食物。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-3/5 space-y-3">
+            <h3 class="font-serif text-xl font-bold" data-i18n="app_step4_title">获取调理方案</h3>
+            <p class="text-ink-light text-sm leading-relaxed" data-i18n="app_step4_desc">根据辨证结果，从5000+经典方剂库中智能匹配个性化中药调理方案，详细列出药材、用量、煎煮方法和注意事项。</p>
+          </div>
+        </div>
+
+        <!-- 连接线 -->
+        <div class="hidden md:flex justify-center"><div class="w-0.5 h-8 bg-primary/20"></div></div>
+
+        <!-- Step 5: 健康跟踪 -->
+        <div class="flex flex-col md:flex-row gap-8 items-center scroll-reveal">
+          <div class="md:w-2/5">
+            <div class="bg-cream rounded-2xl p-6 border border-primary/5 relative overflow-hidden">
+              <div class="absolute top-3 right-3 px-2 py-0.5 bg-primary-light text-white text-xs rounded-full font-medium">Step 5</div>
+              <div class="space-y-3 mt-4">
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-white rounded-lg p-2 text-center shadow-sm">
+                    <div class="text-lg">📈</div>
+                    <p class="text-xs font-bold text-primary">+12%</p>
+                    <p class="text-xs text-ink-light" data-i18n="app_track_score">健康评分</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2 text-center shadow-sm">
+                    <div class="text-lg">💊</div>
+                    <p class="text-xs font-bold text-primary">5/7</p>
+                    <p class="text-xs text-ink-light" data-i18n="app_track_med">服药天数</p>
+                  </div>
+                  <div class="bg-white rounded-lg p-2 text-center shadow-sm">
+                    <div class="text-lg">🎯</div>
+                    <p class="text-xs font-bold text-gold">良好</p>
+                    <p class="text-xs text-ink-light" data-i18n="app_track_status">恢复状态</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-2 shadow-sm">
+                  <p class="text-xs text-ink-light mb-1" data-i18n="app_track_timeline">调理时间线</p>
+                  <div class="flex items-end gap-1 h-8">
+                    <div class="flex-1 bg-primary/20 rounded-sm" style="height:40%"></div>
+                    <div class="flex-1 bg-primary/30 rounded-sm" style="height:55%"></div>
+                    <div class="flex-1 bg-primary/40 rounded-sm" style="height:60%"></div>
+                    <div class="flex-1 bg-primary/50 rounded-sm" style="height:70%"></div>
+                    <div class="flex-1 bg-primary/60 rounded-sm" style="height:78%"></div>
+                    <div class="flex-1 bg-primary/70 rounded-sm" style="height:85%"></div>
+                    <div class="flex-1 bg-primary rounded-sm" style="height:92%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-3/5 space-y-3">
+            <h3 class="font-serif text-xl font-bold" data-i18n="app_step5_title">健康跟踪管理</h3>
+            <p class="text-ink-light text-sm leading-relaxed" data-i18n="app_step5_desc">系统自动记录每次辨证结果和调理方案，生成健康趋势图，实时跟踪宠物恢复进度，定期推送复查提醒。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. 综合演示专区 -->
+  <section id="demo" class="py-24 relative bg-gradient-to-b from-primary/5 to-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="text-primary text-sm tracking-widest uppercase mb-2" data-i18n="sec_demo_sub">Interactive Demo</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ink mb-4" data-i18n="sec_demo_title">综合演示专区</h2>
+        <div class="w-16 h-0.5 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- AI辨证模拟 -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+          <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            <span data-i18n="demo_ai_title">AI辨证模拟</span>
+          </h3>
+          <div id="aiDiagnosisPanel" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2" data-i18n="label_pet_type">选择宠物品类</label>
+              <select id="petTypeSelect" class="w-full px-4 py-2 rounded-lg border border-primary/20 bg-cream focus:outline-none focus:ring-2 focus:ring-primary/30">
+                <option value="dog">犬</option>
+                <option value="cat">猫</option>
+                <option value="bird">鸟类</option>
+                <option value="reptile">爬行类</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" data-i18n="label_symptom">选择主要症状</label>
+              <div class="flex flex-wrap gap-2">
+                <button class="symptom-tag px-3 py-1 text-xs rounded-full border border-primary/20 hover:bg-primary hover:text-white transition-colors" data-symptom="fatigue">精神萎靡</button>
+                <button class="symptom-tag px-3 py-1 text-xs rounded-full border border-primary/20 hover:bg-primary hover:text-white transition-colors" data-symptom="appetite">食欲不振</button>
+                <button class="symptom-tag px-3 py-1 text-xs rounded-full border border-primary/20 hover:bg-primary hover:text-white transition-colors" data-symptom="coat">毛发干枯</button>
+                <button class="symptom-tag px-3 py-1 text-xs rounded-full border border-primary/20 hover:bg-primary hover:text-white transition-colors" data-symptom="sleep">睡眠不安</button>
+              </div>
+            </div>
+            <button id="runDiagnosisBtn" class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors" data-i18n="btn_run_diagnosis">一键生成体质报告</button>
+            <div id="diagnosisResult" class="hidden bg-cream rounded-lg p-4 border border-primary/10">
+              <h4 class="font-medium text-primary mb-2">辨证结果</h4>
+              <p class="text-sm text-ink-light">根据您描述的症状，初步判断为：<strong>脾气虚弱证</strong></p>
+              <p class="text-sm text-ink-light mt-2">推荐方剂：四君子汤加减</p>
+              <p class="text-xs text-ink-light mt-2 italic">*仅供参考，具体诊疗请咨询专业兽医</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 动态健康仪表盘 -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+          <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span data-i18n="demo_dashboard_title">动态健康仪表盘</span>
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span data-i18n="dash_temp">体温</span><span id="tempValue">38.5°C</span></div>
+              <div class="h-2 bg-cream rounded-full overflow-hidden"><div id="tempBar" class="h-full bg-primary rounded-full transition-all" style="width: 75%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span data-i18n="dash_heart">心率</span><span id="heartValue">110 bpm</span></div>
+              <div class="h-2 bg-cream rounded-full overflow-hidden"><div id="heartBar" class="h-full bg-primary rounded-full transition-all" style="width: 60%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span data-i18n="dash_activity">活动量</span><span id="activityValue">中度</span></div>
+              <div class="h-2 bg-cream rounded-full overflow-hidden"><div id="activityBar" class="h-full bg-gold rounded-full transition-all" style="width: 50%"></div></div>
+            </div>
+            <canvas id="healthChart" width="400" height="120" class="w-full mt-4"></canvas>
+          </div>
+        </div>
+        
+
+        <!-- 文档预览 -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 scroll-reveal">
+          <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span data-i18n="demo_doc_title">项目文档</span>
+          </h3>
+          <div class="space-y-3">
+            <a href="#" class="block bg-cream rounded-lg p-4 hover:bg-primary/5 transition-colors">
+              <p class="font-medium text-sm" data-i18n="doc1">商业计划书</p>
+              <p class="text-xs text-ink-light">PDF · 2.3MB</p>
+            </a>
+            <a href="#" class="block bg-cream rounded-lg p-4 hover:bg-primary/5 transition-colors">
+              <p class="font-medium text-sm" data-i18n="doc2">软件源程序说明</p>
+              <p class="text-xs text-ink-light">PDF · 1.1MB</p>
+            </a>
+            <a href="#" class="block bg-cream rounded-lg p-4 hover:bg-primary/5 transition-colors">
+              <p class="font-medium text-sm" data-i18n="doc3">非职务开发声明</p>
+              <p class="text-xs text-ink-light">PDF · 0.3MB</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. 页脚 -->
+  <footer id="footer" class="bg-ink text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-serif font-bold text-sm">宠</div>
+            <span class="font-serif font-semibold text-lg">宠医有道·云境</span>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed mb-4" data-i18n="footer_slogan">以中医智慧，护万物生灵</p>
+          <p class="text-white/40 text-xs">Pet TCM AI — Intelligent Diagnosis Platform</p>
+          <p class="text-white/40 text-xs mt-2" data-i18n="footer_copyright"> 宠医有道·云境 项目团队</p>
+          <p class="text-white/40 text-xs mt-1" data-i18n="footer_softcopy">软件著作权申报中</p>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4 text-sm" data-i18n="footer_links">快速链接</h4>
+          <ul class="space-y-2 text-sm text-white/60">
+            <li><a href="#overview" class="hover:text-primary transition-colors" data-i18n="nav_overview">项目概述</a></li>
+            <li><a href="#product" class="hover:text-primary transition-colors" data-i18n="nav_product">产品功能</a></li>
+            <li><a href="#tech" class="hover:text-primary transition-colors" data-i18n="nav_tech">技术架构</a></li>
+            <li><a href="#team" class="hover:text-primary transition-colors" data-i18n="nav_team">团队</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4 text-sm" data-i18n="footer_contact">合作咨询</h4>
+          <form id="contactForm" class="space-y-3">
+            <input type="text" placeholder="姓名" class="w-full px-3 py-2 rounded bg-white/10 border border-white/10 text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary">
+            <input type="email" placeholder="邮箱" class="w-full px-3 py-2 rounded bg-white/10 border border-white/10 text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary">
+            <textarea placeholder="留言内容" rows="2" class="w-full px-3 py-2 rounded bg-white/10 border border-white/10 text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary resize-none"></textarea>
+            <button type="submit" class="w-full py-2 bg-primary text-white rounded text-sm hover:bg-primary-dark transition-colors" data-i18n="btn_send">发送留言</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-white/40 text-xs" data-i18n="footer_bottom">宠医有道·云境 — 以中医智慧，护万物生灵</p>
+        <div class="flex gap-4">
+          <button id="shareBtn" class="text-white/60 hover:text-primary transition-colors text-sm flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span data-i18n="btn_share">分享</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部 -->
+  <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all hover:bg-primary-dark z-40">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+
+  <!-- ===== 模拟演示弹窗容器 ===== -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4" style="display:none;">
+    <div id="modalContent" class="bg-cream rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto relative">
+      <button id="modalClose" class="absolute top-4 right-4 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors z-10 text-ink">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modalBody" class="p-6 md:p-8">
+        <!-- 动态内容由JS填充 -->
+      </div>
+    </div>
+  </div>
+</body>
+</html>
